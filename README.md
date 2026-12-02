@@ -89,38 +89,36 @@ volumes:
 
 Em produção, a conexão usada é `DATABASE_URL="file:/app/data/prod.db"`.
 
-### HTTPS com Traefik
+### Produção (VPS da Sola)
 
-O `docker-compose.yml` publica o Axios Calc no router `axios-calc`, usando o domínio `axioscalc.sgdev.cloud`, a rede externa `public` e o certificate resolver `meuresolver`.
+O Axios Calc roda em `https://axios.solasoftware.com.br`, na VPS da Sola (`srv1394604`), pasta `/opt/stacks/solasoftware/axios-calc`. O DNS é um registro `A` no Cloudflare com proxy ligado (nuvem laranja).
 
-O Traefik precisa ter um resolver com esse mesmo nome em sua configuração estática. Exemplo com desafio HTTP:
+O `docker-compose.yml` entra na rede externa `proxy_net` do Traefik da VPS. Lá o entrypoint `websecure` já tem TLS com certresolver padrão e o redirecionamento HTTP→HTTPS é global, então o router só declara a regra de host. Detalhes da VPS em `_padroes/ambientes/SOLA.md`.
 
-```yaml
-certificatesResolvers:
-  meuresolver:
-    acme:
-      email: seu-email@dominio.com
-      storage: /letsencrypt/acme.json
-      httpChallenge:
-        entryPoint: web
-```
-
-Para a emissão funcionar:
-
-- o DNS `A` do domínio deve apontar para a VPS;
-- as portas TCP 80 e 443 devem estar liberadas no firewall e publicadas pelo container do Traefik;
-- o entrypoint `web` deve escutar em `:80` e `websecure` em `:443`;
-- o arquivo `acme.json` deve persistir e ter permissão `600`;
-- o Traefik e o Axios Calc devem compartilhar a rede Docker `public`.
-
-Depois de corrigir a infraestrutura, recrie o serviço e confira os logs do Traefik:
+Primeira instalação:
 
 ```bash
-docker compose up -d --force-recreate
-docker logs traefik --tail 200
+cd /opt/stacks/solasoftware
+sudo git clone https://github.com/sergioguimas/axios-calc.git
+cd axios-calc
+sudo cp .env.example .env    # DEPLOY_ENV=sola precisa estar no .env
+sudo sh deploy.sh
 ```
 
-Procure nos logs por `acme`, `axioscalc.sgdev.cloud`, `meuresolver` ou `certificate`. Enquanto o ACME não emitir um certificado válido, o Traefik continuará entregando seu certificado autoassinado `TRAEFIK DEFAULT CERT`.
+Deploys seguintes:
+
+```bash
+cd /opt/stacks/solasoftware/axios-calc && sudo sh deploy.sh
+```
+
+O `deploy.sh` confere o hostname e o `DEPLOY_ENV`, faz `git pull --ff-only`, pede confirmação e sobe com `docker compose up -d --build`.
+
+Num banco novo, o seed cria o usuário `admin` com a senha padrão, que está no repositório público. Troque logo depois do primeiro deploy. Ainda não há tela para isso, então o comando é:
+
+```bash
+cd /opt/stacks/solasoftware/axios-calc
+sudo docker compose exec axios-calc node -e 'const b=require("bcryptjs");const {PrismaClient}=require("@prisma/client");const p=new PrismaClient();b.hash(process.argv[1],12).then(h=>p.user.update({where:{username:"admin"},data:{passwordHash:h}})).then(()=>{console.log("senha trocada");process.exit(0)})' 'NOVA_SENHA'
+```
 
 ## Comandos úteis
 

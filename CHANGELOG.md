@@ -12,6 +12,10 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - Ícone próprio do Axios Calc na aba do navegador e na tela inicial do celular. É o "A" em camadas sobre a mesa de impressão, do logo novo.
 - Selo "SolaSoftware · Soli Deo Gloria" no rodapé do menu lateral e da tela de login.
 
+### Modificado
+
+- O Axios Calc passa a responder em `https://axios.solasoftware.com.br`, na VPS da Sola. O endereço antigo `axioscalc.sgdev.cloud` deixa de ser usado.
+
 ## [1.0.0] - 2026-07-13
 
 ### Adicionado
