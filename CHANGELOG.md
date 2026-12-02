@@ -7,6 +7,8 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ## [Não publicado]
 
+## [1.2.0] - 2026-12-01
+
 ### Adicionado
 
 - Tela **Minha conta**, aberta pelo nome no rodapé do menu, onde cada usuário (administrador ou oficina) troca a própria senha. Ao trocar, as sessões abertas em outros aparelhos são encerradas.
@@ -38,6 +40,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - Cadastro de resinas, impressoras e presets de acabamento, além de configurações gerais e dashboard.
 - Login com contas isoladas por usuário e painel de administração para criar contas, com teste de 30 dias.
 
-[Não publicado]: https://github.com/sergioguimas/axios-calc/compare/v1.1.0...HEAD
+[Não publicado]: https://github.com/sergioguimas/axios-calc/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/sergioguimas/axios-calc/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/sergioguimas/axios-calc/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sergioguimas/axios-calc/releases/tag/v1.0.0
