@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
-import { requireAdmin } from "@/lib/auth";
+import { MIN_PASSWORD_LENGTH, requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Administração" };
@@ -55,7 +55,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </div>
           <div className="grid gap-4 p-5">
             <FormField label="Usuário"><Input name="username" placeholder="nome.sobrenome" required /></FormField>
-            <FormField label="Senha"><Input name="password" type="password" required /></FormField>
+            <FormField label="Senha"><Input name="password" type="password" required minLength={MIN_PASSWORD_LENGTH} autoComplete="new-password" /></FormField>
             <FormField label="Papel"><Select name="role" defaultValue="USER"><option value="USER">Usuário</option><option value="ADMIN">Administrador</option></Select></FormField>
           </div>
           <div className="flex justify-end border-t border-border px-5 py-4"><SubmitButton><TbUserPlus /> Cadastrar</SubmitButton></div>

@@ -15,6 +15,7 @@ const config: Config = {
         primary: "hsl(var(--primary))",
         "primary-foreground": "hsl(var(--primary-foreground))",
         destructive: "hsl(var(--destructive))",
+        "brand-ivory": "#E8E6E1",
       },
       borderRadius: {
         lg: "var(--radius-action)",
@@ -22,7 +23,7 @@ const config: Config = {
         sm: "2px",
       },
       boxShadow: {
-        ember: "0 0 24px rgb(245 139 22 / 0.08)",
+        ember: "0 0 24px rgb(247 149 29 / 0.08)",
       },
     },
   },

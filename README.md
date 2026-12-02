@@ -113,7 +113,9 @@ cd /opt/stacks/solasoftware/axios-calc && sudo sh deploy.sh
 
 O `deploy.sh` confere o hostname e o `DEPLOY_ENV`, faz `git pull --ff-only`, pede confirmação e sobe com `docker compose up -d --build`.
 
-Num banco novo, o seed cria o usuário `admin` com a senha padrão, que está no repositório público. Troque logo depois do primeiro deploy. Ainda não há tela para isso, então o comando é:
+Num banco novo, o seed cria o usuário `admin` com a senha padrão, que está no repositório público. Troque logo depois do primeiro deploy, em **Minha conta** (`/conta`, clicando no nome no rodapé do menu). Cada usuário troca a própria senha ali, com no mínimo 8 caracteres, e as sessões dele em outros aparelhos são encerradas.
+
+Se alguém esquecer a senha, o administrador redefine pelo terminal da VPS (troque `admin` pelo usuário):
 
 ```bash
 cd /opt/stacks/solasoftware/axios-calc

@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 const SESSION_COOKIE = "axios_session";
 const SESSION_DAYS = 30;
 export const TRIAL_DAYS = 30;
+export const MIN_PASSWORD_LENGTH = 8;
 
 export function hashPassword(password: string) {
   return bcrypt.hash(password, 12);
@@ -35,6 +36,13 @@ export async function destroySession() {
   const token = store.get(SESSION_COOKIE)?.value;
   if (token) await prisma.session.delete({ where: { id: token } }).catch(() => {});
   store.delete(SESSION_COOKIE);
+}
+
+/** Encerra as sessões do usuário em outros aparelhos, mantendo a atual. */
+export async function revokeOtherSessions(userId: number) {
+  const store = await cookies();
+  const token = store.get(SESSION_COOKIE)?.value ?? "";
+  await prisma.session.deleteMany({ where: { userId, id: { not: token } } });
 }
 
 export type SessionUser = {

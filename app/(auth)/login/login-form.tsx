@@ -14,11 +14,12 @@ export function LoginForm() {
 
   return (
     <form action={formAction} className="panel w-full max-w-sm overflow-hidden">
-      <div className="border-b border-border px-6 py-5">
-        <span className="font-display text-2xl font-bold uppercase tracking-tight text-white">
-          Axios<span className="text-primary">Calc</span>
-        </span>
-        <p className="mt-1 text-xs text-muted-foreground">Entre com sua conta da oficina.</p>
+      <div className="border-b border-border px-6 pb-5 pt-6">
+        <h1>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/axios-calc-logo-horizontal.svg" alt="Axios Calc, oficina de custos 3D" width={812} height={200} className="h-auto w-full" />
+        </h1>
+        <p className="mt-4 text-xs text-muted-foreground">Entre com sua conta da oficina.</p>
       </div>
       <div className="space-y-4 p-6">
         {state.error ? <div role="alert" className="border-l-2 border-red-500/60 bg-white/[0.02] px-4 py-3 text-sm text-red-300">{state.error}</div> : null}

@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  Fonte da imagem de prévia de link (app/opengraph-image.png, 1200×630).
+  Gerar de novo: python docs/design/og-image/render.py  (precisa de node_modules instalado e Playwright do Python)
+  Valores do quadro são um exemplo coerente: 32 ml × R$ 0,17 + 6 h × 120 W × R$ 1,14/kWh + acabamento + frete, margem de 100 %.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "RC"; src: url("../../../node_modules/@fontsource-variable/roboto-condensed/files/roboto-condensed-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Inter"; src: url("../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  :root { --bg: #080D10; --ivory: #E8E6E1; --amber: #F7951D; --muted: #8E979D; --line: #232C31; --card: #0C1216; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    position: relative; overflow: hidden; color: var(--ivory); font-family: "Inter", sans-serif;
+    background:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px),
+      var(--bg);
+    background-size: 36px 36px, 36px 36px, auto;
+    background-position: -1px -1px;
+  }
+  .left { position: absolute; left: 72px; top: 64px; width: 560px; }
+  .logo { display: block; width: 500px; height: auto; margin-left: -6px; }
+  h1 { margin-top: 44px; font-family: "RC"; font-weight: 700; font-size: 54px; line-height: 1.04; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--amber); }
+  .sub { margin-top: 20px; font-size: 22px; line-height: 1.4; color: var(--muted); max-width: 520px; }
+
+  .card { position: absolute; right: 72px; top: 76px; width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+  .card h2 { font-family: "RC"; font-weight: 600; font-size: 22px; padding: 18px 22px 4px; }
+  .card .live { padding: 0 22px 14px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .rows { padding: 8px 22px 4px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 17px; }
+  .row:last-child { border-bottom: 0; }
+  .row span:first-child { color: #C9CDCF; }
+  .row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .total { display: flex; justify-content: space-between; padding: 12px 22px 14px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+  .total b { color: var(--ivory); font-weight: 600; }
+  .price { padding: 16px 22px 22px; border-top: 1px solid var(--line); border-left: 3px solid var(--amber); }
+  .price .k { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .price .v { margin-top: 4px; font-family: "RC"; font-weight: 700; font-size: 58px; line-height: 1; color: var(--amber); font-variant-numeric: tabular-nums; }
+  .price .m { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 34px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .url { font-family: "RC"; font-weight: 600; font-size: 24px; letter-spacing: .04em; color: var(--ivory); }
+  .url span { color: var(--amber); }
+  .seal { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--muted); }
+  .seal .n { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+  .seal img { height: 24px; width: auto; }
+  .seal .s { padding-left: .3em; font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+  .bed { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--amber); }
+</style>
+</head>
+<body>
+  <div class="left">
+    <img class="logo" src="../../../public/brand/axios-calc-logo-horizontal.svg" alt="">
+    <h1>Custo real e preço de venda para <em>impressão 3D</em></h1>
+    <p class="sub">Resina e filamento. Material, energia, acabamento, frete e lucro na mesma conta.</p>
+  </div>
+
+  <div class="card">
+    <h2>Composição de custos</h2>
+    <p class="live">Atualizado em tempo real</p>
+    <div class="rows">
+      <div class="row"><span>Resina · 32 ml</span><b>R$ 5,44</b></div>
+      <div class="row"><span>Energia · 6 h</span><b>R$ 0,82</b></div>
+      <div class="row"><span>Acabamento</span><b>R$ 15,00</b></div>
+      <div class="row"><span>Frete</span><b>R$ 12,00</b></div>
+    </div>
+    <div class="total"><span>Custo total</span><b>R$ 33,26</b></div>
+    <div class="price">
+      <div class="k">Preço final</div>
+      <div class="v">R$ 66,52</div>
+      <div class="m">Margem de 100 % · lucro de R$ 33,26</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="url">axios.<span>solasoftware</span>.com.br</div>
+    <div class="seal">
+      <span class="n"><img src="../../../public/brand/sola-icone-escuro.webp" alt="">SolaSoftware</span>
+      <span class="s" lang="la">Soli Deo Gloria</span>
+    </div>
+  </div>
+  <div class="bed"></div>
+</body>
+</html>

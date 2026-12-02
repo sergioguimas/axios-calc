@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { hashPassword, requireAdmin, TRIAL_DAYS } from "@/lib/auth";
+import { hashPassword, MIN_PASSWORD_LENGTH, requireAdmin, TRIAL_DAYS } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 function text(formData: FormData, key: string) {
@@ -16,7 +16,7 @@ export async function createUserAction(formData: FormData) {
   const role = text(formData, "role") === "ADMIN" ? "ADMIN" : "USER";
 
   if (username.length < 3) redirect("/admin?error=Informe um usuário com pelo menos 3 caracteres");
-  if (password.length < 4) redirect("/admin?error=A senha deve ter pelo menos 4 caracteres");
+  if (password.length < MIN_PASSWORD_LENGTH) redirect(`/admin?error=A senha deve ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres`);
 
   const passwordHash = await hashPassword(password);
   const subscriptionEndsAt = new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000);

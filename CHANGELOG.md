@@ -7,6 +7,17 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ## [Não publicado]
 
+### Adicionado
+
+- Tela **Minha conta**, aberta pelo nome no rodapé do menu, onde cada usuário (administrador ou oficina) troca a própria senha. Ao trocar, as sessões abertas em outros aparelhos são encerradas.
+- Prévia do link ao compartilhar o endereço no WhatsApp e nas redes: imagem com o logo, a proposta do sistema e um exemplo de composição de custos.
+- Instalação na tela inicial do celular com nome e cores do Axios Calc.
+
+### Modificado
+
+- Identidade visual alinhada ao logo oficial: símbolo do "A" em camadas no menu, logo completo na tela de login, texto em marfim e a linha "Oficina de custos 3D".
+- Senhas novas, inclusive as criadas pelo administrador, precisam ter pelo menos 8 caracteres (antes eram 4).
+
 ## [1.1.0] - 2026-12-01
 
 ### Adicionado

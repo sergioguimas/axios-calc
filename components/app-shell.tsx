@@ -50,11 +50,16 @@ export function AppShell({ children, user }: { children: React.ReactNode; user: 
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="flex h-[76px] items-center border-b border-border px-5">
-          <Link href="/" onClick={() => setOpen(false)} className="leading-none">
-            <span className="font-display text-xl font-bold uppercase tracking-tight text-white">Axios</span>
-            <span className="ml-1 font-display text-xl font-bold uppercase tracking-tight text-primary">Calc</span>
-            <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.28em] text-muted-foreground">Oficina de custos</span>
+        <div className="flex h-[76px] items-center border-b border-border px-4">
+          <Link href="/" onClick={() => setOpen(false)} className="block leading-none" aria-label="Axios Calc, visão geral">
+            <span className="flex items-center gap-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/axios-calc-simbolo.svg" alt="" width={34} height={34} className="-ml-1 h-[34px] w-[34px]" />
+              <span className="font-display text-[22px] font-bold uppercase tracking-tight text-brand-ivory">
+                Axios <span className="text-primary">Calc</span>
+              </span>
+            </span>
+            <span className="mt-1.5 block whitespace-nowrap text-[8.5px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Oficina de custos 3D</span>
           </Link>
         </div>
 
@@ -82,12 +87,22 @@ export function AppShell({ children, user }: { children: React.ReactNode; user: 
         </nav>
 
         <div className="border-t border-border p-3">
-          <div className="flex items-center gap-2 px-2 py-2 text-xs text-muted-foreground">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-400/10 font-bold uppercase text-teal-300">{user.username.slice(0, 2)}</span>
-            <span className="min-w-0 flex-1">
-              <strong className="block truncate text-zinc-200">{user.username}</strong>
-              {user.role === "ADMIN" ? "Administrador" : "Uso interno"}
-            </span>
+          <div className="flex items-center gap-1 px-2 py-2 text-xs text-muted-foreground">
+            <Link
+              href="/conta"
+              onClick={() => setOpen(false)}
+              title="Minha conta"
+              className={cn(
+                "-m-1 flex min-w-0 flex-1 items-center gap-2 rounded-md p-1 transition hover:bg-white/[0.04]",
+                pathname.startsWith("/conta") && "bg-white/[0.04]",
+              )}
+            >
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary/10 font-bold uppercase text-primary">{user.username.slice(0, 2)}</span>
+              <span className="min-w-0 flex-1">
+                <strong className="block truncate text-zinc-200">{user.username}</strong>
+                <span className="block truncate">{user.role === "ADMIN" ? "Admin" : "Minha conta"}</span>
+              </span>
+            </Link>
             <form action={logoutAction}>
               <button type="submit" aria-label="Sair" title="Sair" className="grid h-8 w-8 place-items-center text-zinc-400 transition hover:text-red-300">
                 <TbLogout size={18} />
